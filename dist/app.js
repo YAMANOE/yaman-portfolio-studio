@@ -28,7 +28,40 @@ const stories={
  3:['How do you measure traffic flow from a drone video?',['Track vehicles','Count crossings','Calibrate speed']],
  5:['What happens when the same playback event arrives twice?',['Receive events','Spot a repeat','Count once']]
 };
-const dialog = $('dialog');
+const dialog = $('#project');
+const contact = $('#contact');
+const email = $('#mailApp').getAttribute('href').slice('mailto:'.length);
+const contactStatus = $('#contactStatus');
+const manualEmail = $('#manualEmail');
+$('#gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email);
+manualEmail.value=email;
+
+function contactMessage(message=''){
+ manualEmail.hidden=true;
+ contactStatus.textContent=message;
+}
+function openContact(){
+ contactMessage();
+ contact.showModal();
+}
+$('#closeContact').onclick=()=>contact.close();
+contact.addEventListener('click',event=>{
+ if(event.target===contact)contact.close();
+});
+$('#mailApp').onclick=()=>contactMessage('No mail app opened? Use Gmail or copy my email.');
+$('#gmail').onclick=()=>contactMessage();
+$('#copyEmail').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(email);
+  contactMessage('Email copied!');
+ }catch{
+  contactMessage('Select the address below and copy it manually.');
+  manualEmail.hidden=false;
+  manualEmail.focus();
+  manualEmail.select();
+ }
+};
+manualEmail.onclick=()=>manualEmail.select();
 const slugs=projects.map(p=>p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
 const featured=picks.map(p=>agents[p[0]][3]);
 const order=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))];
@@ -208,13 +241,14 @@ function describe(i){
  panel.innerHTML=i<4?`<article><div class="mission"></div><div class="slot"><div class="model" data-sprite="${picks[i][0]}"></div></div></article>`:
  `<article><div class="mission"><div class="mono" id="count"></div><h2>I’m Yaman.</h2>
  <p>I build the systems behind this crew. My work connects human review, Arabic language tools, computer vision and software engineering.</p>
- <div class="actions"><a class="pill" href="mailto:yamanobiedat5@gmail.com">Let’s talk</a><a href="https://www.linkedin.com/in/yaman-obiedat" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/YAMANOE" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+ <div class="actions"><button class="pill" aria-haspopup="dialog" aria-controls="contact">Let’s talk</button><a href="https://www.linkedin.com/in/yaman-obiedat" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/YAMANOE" target="_blank" rel="noopener noreferrer">GitHub</a></div>
  <button id="missing"></button></div><div class="signOff"><div class="seal"></div><div class="reunion"></div></div></article>`;
  trail.append(panel);
  stops.push({btn,panel,content:panel.querySelector('.mission'),slot:panel.querySelector('.slot')});
  if(i<4)describe(i);
 });
 const reunion=$('.reunion');
+document.querySelectorAll('button[aria-controls="contact"]').forEach(button=>button.onclick=openContact);
 reunion.innerHTML='<img src="assets/team.webp" alt="ORQEN and the crew">'+crewLights('final');
 reunion.append($('.identity').cloneNode(true));
 $('.tourFoot span').innerHTML='<i class="seal" aria-hidden="true"></i><span>Scroll to explore</span>';
@@ -325,6 +359,7 @@ dialog.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')go(chapter-1);
 });
 function route(){
+ if(contact.open)contact.close();
  const touring=/^#tour[/][1-5]$/.test(location.hash);
  const id=location.hash.startsWith('#project/')?slugs.indexOf(location.hash.slice(9)):-1;
  clearHandoff();

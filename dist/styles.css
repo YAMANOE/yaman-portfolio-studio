@@ -18,7 +18,7 @@ header.crew,#crew{background:var(--k);color:var(--p)}
 header.crew img{filter:invert(1)}
 #progress{position:absolute;height:3px;bottom:-2px;left:0;width:100%;transform-origin:left;background:currentColor}
 nav{position:absolute;left:50%;translate:-50% 0;gap:3vw}
-nav a.active,nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.27em}
+nav a.active,nav a:hover,footer :is(a,button):hover{text-decoration:underline;text-underline-offset:.27em}
 .brand{gap:.28em;font-size:clamp(23px,2.3vw,54px);font-weight:900;letter-spacing:-.05em}
 .brand img{width:1.25em}
 .outline,.pill,.controls button,#motion,.switch button{display:inline-flex;align-items:center;justify-content:center;gap:.75em;padding:.43em 1.1em;border:1.5px solid;border-radius:3em;transition:transform .2s,background .2s}
@@ -27,7 +27,7 @@ nav a.active,nav a:hover,footer a:hover{text-decoration:underline;text-underline
 .pill:hover,.outline:hover,#motion:hover{transform:translateY(-3px);box-shadow:0 4px 0 #0004}
 #home{position:relative;overflow:hidden;min-height:clamp(53vw,calc(100svh - var(--h) - 52px),62vw);display:grid;align-items:center;padding:4vw var(--g)}
 .intro{position:relative;z-index:1;pointer-events:none}
-.intro a{pointer-events:auto}
+.intro :is(a,button){pointer-events:auto}
 h1,h2,h3{font-weight:840;line-height:.97;letter-spacing:-.044em}
 h1{font-size:7.1vw;margin:.36em 0 .47em}
 h1 span{display:block}
@@ -376,10 +376,10 @@ dialog,.tour{overflow-x:hidden;overflow-y:auto}
 .identity:is(:hover,:focus-visible) .networkLabel{opacity:1;transform:none}
 .identity:focus-visible .networkMark{outline:3px solid #fff;outline-offset:4px}
 :is(.team,.reunion):has(.identity:is(:hover,:focus-visible)) .blink{animation:smile 1.6s infinite;filter:drop-shadow(0 0 7px #ffc14f)}
-.contacts,.contacts a{display:flex;align-items:center}
+.contacts,.contacts :is(a,button){display:flex;align-items:center}
 .contacts{margin-top:1.7em;gap:1.3em;font-size:clamp(14px,1.14vw,19px);flex-wrap:wrap}
-.contacts a{gap:.44em;font-weight:630;padding:.3em 0}
-.contacts a:hover{text-decoration:underline;text-underline-offset:.25em}
+.contacts :is(a,button){gap:.44em;font-weight:630;min-height:44px;margin-block:-.35em}
+.contacts :is(a,button):hover{text-decoration:underline;text-underline-offset:.25em}
 .contacts svg{width:1.21em;height:1.21em}
 .tour .mission .actions{flex-wrap:wrap;gap:1.05em}
 @media(max-width:760px){
@@ -393,4 +393,28 @@ dialog,.tour{overflow-x:hidden;overflow-y:auto}
  .contacts{gap:.75em;font-size:13px}
  .tour .mission .actions{font-size:.87em}
  .networkLabel{font-size:10px;padding:.55em}
+}
+
+/* Contact is a separate modal so the last tour stop stays in place. */
+#contact{margin:auto;width:min(26rem,calc(100% - 2rem));height:fit-content;max-height:calc(100dvh - 2rem);border:2px solid var(--k);border-radius:1.65rem;box-shadow:0 6px var(--k);font-size:1.0625rem}
+#contact::backdrop{background:rgb(19 12 7 / 60%);backdrop-filter:blur(5px)}
+.contactPanel{padding:clamp(1.25rem,5vw,2rem)}
+.contactHead,.contactHead span,.contactOptions>*{display:flex;align-items:center;gap:.65rem}
+.contactHead{justify-content:space-between}
+.contactHead span{font-size:.8125rem;letter-spacing:.07em}
+.contactHead img{rotate:-10deg;transition:rotate .25s}
+.contactPanel:has(.contactOptions :hover) img{rotate:10deg}
+#contact svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+#closeContact{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1.5px solid;border-radius:50%}
+#contactTitle{font-size:clamp(2.45rem,12vw,4rem);margin:1.15rem 0 1.65rem}
+#contactTitle span{color:var(--o)}
+.contactOptions{display:grid;gap:.75rem}
+.contactOptions>*{border:1.5px solid var(--k);border-radius:2rem;justify-content:center;min-height:3.25rem;transition:background .18s,color .18s}
+#gmail{background:var(--k);color:var(--p)}
+.contactOptions>*:hover,#gmail:hover,#closeContact:hover{background:var(--o);color:var(--k)}
+#contactStatus:not(:empty){margin-top:1rem;font-size:1rem;text-align:center;font-weight:620}
+#manualEmail{display:block;width:100%;margin-top:.75rem;border:1px solid;padding:.7rem;border-radius:.6rem;font:inherit;font-size:1rem}
+@media(prefers-reduced-motion:no-preference){
+ #contact[open]{animation:contactIn .24s cubic-bezier(.22,.88,.3,1.16)}
+ @keyframes contactIn{from{opacity:0;transform:translateY(12px) scale(.95)}}
 }

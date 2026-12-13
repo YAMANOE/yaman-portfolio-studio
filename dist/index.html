@@ -23,7 +23,7 @@
 <header>
 <a class="brand" href="#home"><img src="assets/hood.svg" alt="">ORQEN</a>
 <nav><a class="tourLink" href="#tour/1">Tour</a><a href="#work">Work</a><a href="#crew">Crew</a><a href="#about">About</a></nav>
-<div class="actions"><button id="motion" aria-label="Pause motion" title="Pause motion"></button><a class="outline" href="mailto:yamanobiedat5@gmail.com">Let’s talk</a></div>
+<div class="actions"><button id="motion" aria-label="Pause motion" title="Pause motion"></button><button class="outline" aria-haspopup="dialog" aria-controls="contact">Let’s talk</button></div>
 <div id="progress"></div>
 </header>
 <main>
@@ -33,7 +33,7 @@
 <h1><span>One engineer.</span><span>Multiple</span><span>agents.</span></h1>
 <div class="actions"><a class="pill" href="#tour/1">Start the tour</a><a href="#work">View work</a></div>
 <div class="contacts" aria-label="Contact Yaman">
-<a href="mailto:yamanobiedat5@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>yamanobiedat5@gmail.com</a>
+<button aria-haspopup="dialog" aria-controls="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contact</button>
 <a href="https://github.com/YAMANOE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>GitHub</a>
 </div>
 </div>
@@ -59,11 +59,11 @@
 <h2>Hi, I’m Yaman.</h2>
 <div class="bio"><p>I’m an AI systems engineer in Amman, Jordan. I build tools that help people investigate complaints in Arabic, check evidence in crisis reports and measure traffic from drone footage.</p>
 <div><p>Data Science &amp; AI · Yarmouk University<br>AI Development · 9xAI at HTU</p>
-<a class="pill" href="mailto:yamanobiedat5@gmail.com">yamanobiedat5@gmail.com</a></div></div>
+<button class="pill" aria-haspopup="dialog" aria-controls="contact">Contact me</button></div></div>
 </section>
 </main>
-<footer><a href="#home">ORQEN</a><a href="mailto:yamanobiedat5@gmail.com">Email</a><a href="https://github.com/YAMANOE" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/yaman-obiedat" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
-<dialog aria-label="Project">
+<footer><a href="#home">ORQEN</a><button aria-haspopup="dialog" aria-controls="contact">Contact</button><a href="https://github.com/YAMANOE" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/yaman-obiedat" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+<dialog id="project" aria-label="Project">
 <div class="tourBar" hidden><button id="exit">× Exit tour</button><div id="stops"></div><button id="skip">Skip</button><div id="journey"></div></div><div class="bar"><button id="back">Back</button><button id="copy">Copy link</button><button id="next">Next</button></div>
 <article id="case">
 <div id="copyBlock"></div>
@@ -75,5 +75,27 @@
 <div id="body"></div>
 </article><div id="rig"><div class="mount"></div></div><div id="trail" hidden></div><div class="tourFoot" hidden><button id="prev">Previous</button><span class="mono">Scroll to explore</span><button id="advance">Next</button></div>
 <div id="handoff" aria-hidden="true"></div></dialog>
+<dialog id="contact" aria-labelledby="contactTitle">
+ <div class="contactPanel">
+  <div class="contactHead">
+   <span class="mono"><img src="assets/hood.svg" width="36" height="28" alt="">Yaman Obiedat</span>
+   <button id="closeContact" aria-label="Close contact options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <h2 id="contactTitle">Let’s talk<span>.</span></h2>
+  <div class="contactOptions">
+   <a id="gmail" target="_blank" rel="noopener noreferrer" autofocus>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5l9 7 9-7v14M3 9l9 7 9-7"/></svg>Write in Gmail
+   </a>
+   <a id="mailApp" href="mailto:yamanobiedat5@gmail.com">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Open mail app
+   </a>
+   <button id="copyEmail">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h8a3 3 0 0 1 2 1"/></svg><span>Copy email</span>
+   </button>
+  </div>
+  <p id="contactStatus" role="status"></p>
+  <input id="manualEmail" aria-label="Yaman’s email address" readonly hidden>
+ </div>
+</dialog>
 <div class="follower" aria-hidden="true"><b></b></div>
 </body></html>
