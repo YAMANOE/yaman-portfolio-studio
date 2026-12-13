@@ -364,27 +364,23 @@ dialog,.tour{overflow-x:hidden;overflow-y:auto}
  .pin.p3 .bubble{left:37%}
 }
 
-/* The hood has a direct link, separate from the four project controls. */
-.identity{position:absolute;inset:0;display:block;clip-path:polygon(47% 20%,69% 26%,71% 48%,65% 56%,79% 59%,100% 52%,100% 77%,73% 88%,70% 100%,15% 100%,5% 75%,3% 60%,15% 43%,34% 38%);z-index:1}
+/* The homepage and tour finale share the same portrait and face target. */
+.identity{position:absolute;inset:0;display:block;z-index:1;pointer-events:none}
+.identity::before{content:"";position:absolute;left:35%;top:30%;width:33%;height:21%;border-radius:50%;rotate:-23deg;pointer-events:auto}
 .team .pin{z-index:2}
 .team .pin:is(:hover,:focus-visible){z-index:4}
-.networkMark,.networkLabel{position:absolute;left:48%;translate:-50% -50%;display:grid;place-items:center;transition:transform .27s,background .22s,color .22s,opacity .23s}
-.networkMark{top:60%;color:var(--k);background:var(--p);width:clamp(29px,2.56vw,47px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #fff3d840,0 3px 9px #0005;animation:pop 3s infinite}
+.networkMark,.networkLabel{position:absolute;left:48%;translate:-50% -50%;display:grid;place-items:center;opacity:0;transition:transform .27s,opacity .23s}
+.networkMark{top:60%;color:white;background:#0a66c2;width:clamp(29px,2.56vw,47px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #fff3d840,0 3px 9px #0005;transform:translateY(5px) scale(.78)}
 .networkMark svg{width:70%;height:70%}
-.networkLabel{top:72%;opacity:0;color:var(--k);background:var(--p);border-radius:3em;white-space:nowrap;font:bold clamp(12px,1vw,18px)/1.3 monospace;padding:.56em 1em;transform:translateY(6px)}
-.identity:is(:hover,:focus-visible) .networkMark{color:white;background:#0a66c2;transform:translateY(-2px) scale(1.12)}
+.networkLabel{top:72%;color:var(--k);background:var(--p);border-radius:3em;white-space:nowrap;font:bold clamp(12px,1vw,18px)/1.3 monospace;padding:.56em 1em;transform:translateY(6px)}
+.identity:is(:hover,:focus-visible,:active) .networkMark{opacity:1;transform:translateY(-2px) scale(1.12)}
 .identity:is(:hover,:focus-visible) .networkLabel{opacity:1;transform:none}
 .identity:focus-visible .networkMark{outline:3px solid #fff;outline-offset:4px}
-/* Only the opening portrait hides LinkedIn. Match the tilted black face. */
-.team .identity{pointer-events:none;clip-path:none}
-.team .identity::before{content:"";position:absolute;left:35%;top:30%;width:33%;height:21%;border-radius:50%;rotate:-23deg;pointer-events:auto}
-.team .identity .networkMark{opacity:0;transform:translateY(5px) scale(.78);animation:none}
-.team .identity:is(:hover,:focus-visible,:active) .networkMark{opacity:1;transform:translateY(-2px) scale(1.12);color:white;background:#0a66c2}
 /* Keep the link reachable while moving down from the face to the badge. */
-.team .identity:hover::after{content:"";position:absolute;left:42%;top:40%;width:13%;height:35%;pointer-events:auto}
-.team .identity:hover :is(.networkMark,.networkLabel){pointer-events:auto}
+.identity:hover::after{content:"";position:absolute;left:42%;top:40%;width:13%;height:35%;pointer-events:auto}
+.identity:hover :is(.networkMark,.networkLabel){pointer-events:auto}
 @media(hover:none){
- .team .identity:not(:active,:focus-visible) :is(.networkMark,.networkLabel){opacity:0}
+ .identity:not(:active,:focus-visible) :is(.networkMark,.networkLabel){opacity:0}
 }
 :is(.team,.reunion):has(.identity:is(:hover,:focus-visible)) .blink{animation:smile 1.6s infinite;filter:drop-shadow(0 0 7px #ffc14f)}
 .contacts,.contacts :is(a,button){display:flex;align-items:center}
