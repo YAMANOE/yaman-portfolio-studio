@@ -13,22 +13,96 @@ const projects = [
   {title:'Toxic Text Classification',category:'NATURAL LANGUAGE PROCESSING',description:'A comparative study of bidirectional LSTM and LoRA-tuned DistilBERT, including per-class evaluation.',tags:['BiLSTM','DistilBERT','LoRA','Evaluation'],url:'https://github.com/YAMANOE/nlp_pro1'},
   {title:'Mini-RAG',category:'RETRIEVAL-AUGMENTED GENERATION',description:'A course-based learning project exploring retrieval-augmented generation.',tags:['RAG','Retrieval','Language models'],url:'https://github.com/YAMANOE/mini-rag-1',note:'Course-based learning project.'}
 ];
-const rail = document.querySelector('#project-rail');
-projects.slice(0,6).forEach((p,i)=>{const b=document.createElement('button');b.className='project-card';b.setAttribute('aria-label',`Explore ${p.title}`);b.innerHTML=`<span class="card-top"><span>${String(i+1).padStart(2,'0')}</span><small>SELECTED PROJECT</small></span><span class="project-art"><img src="assets/project-art.png" alt="" loading="${i<3?'eager':'lazy'}" style="object-position:${[0,50,100,25,70,40][i]}% center;filter:${['none','saturate(.65)','brightness(.8)','saturate(.4)','brightness(1.12)','saturate(.8)'][i]}"><span class="art-label">${p.words.replaceAll('\n','<br>')}</span><span class="art-bottom"><span>CONCEPTUAL COVER</span><span>Y/O — ${String(i+1).padStart(2,'0')}</span></span></span><span class="card-title"><span>${p.title}</span><span aria-hidden="true">↗</span></span><span class="card-category">${p.category}</span>`;b.addEventListener('click',()=>openProject(i));rail.append(b)});
-projects.slice(6).forEach((p,j)=>{const b=document.createElement('button');b.className='project-row';b.innerHTML=`<span>${p.title}</span><small>${p.url?'PUBLIC CODE':'PROJECT'}</small><span aria-hidden="true">↗</span>`;b.addEventListener('click',()=>openProject(j+6));document.querySelector('#project-list').append(b)});
-const dialog=document.querySelector('#project-dialog');let lastTrigger;
-function openProject(i){lastTrigger=document.activeElement;const p=projects[i];document.querySelector('#dialog-content').innerHTML=`<p class="eyebrow">${String(i+1).padStart(2,'0')} / ${p.category}</p><h2 id="dialog-title">${p.title}</h2><p>${p.description}</p>${p.contribution?`<h3>${i===6?'Project context':'My contribution'}</h3><p>${p.contribution}</p>`:''}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${p.url?`<a class="text-link" href="${p.url}" target="_blank" rel="noopener noreferrer">Explore the code <span aria-hidden="true">↗</span></a>`:''}${p.note?`<p class="project-note">${p.note}</p>`:''}`;dialog.showModal();dialog.scrollTop=0;document.querySelector('.dialog-close').focus()}
-document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener('close',()=>lastTrigger?.focus());
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-function updateRail(){const step=rail.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(rail).gap);const start=Math.round(rail.scrollLeft/step);const visible=Math.max(1,Math.floor((rail.clientWidth+22)/step));document.querySelector('#project-position').textContent=`${String(start+1).padStart(2,'0')}—${String(Math.min(6,start+visible)).padStart(2,'0')}`;document.querySelector('#prev-project').disabled=rail.scrollLeft<5;document.querySelector('#next-project').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-5}
-function advance(direction){const step=rail.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(rail).gap);rail.scrollBy({left:direction*step,behavior:reduced.matches?'instant':'smooth'})}
-document.querySelector('#prev-project').addEventListener('click',()=>advance(-1));document.querySelector('#next-project').addEventListener('click',()=>advance(1));rail.addEventListener('scroll',updateRail,{passive:true});window.addEventListener('resize',updateRail);updateRail();document.querySelector('#year').textContent=new Date().getFullYear();
-// Original particle sculpture. No ThreeUI source or external rendering dependency.
-const canvas=document.querySelector('#particles'),ctx=canvas.getContext('2d');let width=0,height=0,paused=reduced.matches,visible=true,frame=0,time=0,last=0;const pointer={x:0,y:0};
-const points=Array.from({length:4200},(_,i)=>{const a=i*2.399963229728653,r=Math.sqrt((i+.5)/4200);return{a,r,seed:Math.sin(i*127.1)*.5+.5}});
-function resize(){const r=canvas.getBoundingClientRect();width=r.width;height=r.height;const dpr=Math.min(window.devicePixelRatio||1,1.75);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx?.setTransform(dpr,0,0,dpr,0,0);if(paused)draw()}
-function draw(){if(!ctx)return;ctx.clearRect(0,0,width,height);const mobile=width<620,cx=width*(mobile?.83:.74),cy=height*(mobile?.55:.44),scale=Math.min(width*(mobile?.67:.33),height*.52),angle=time*.12+pointer.x*.12;const halo=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*1.2);halo.addColorStop(0,'rgba(121,143,104,0.075)');halo.addColorStop(1,'rgba(121,143,104,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,width,height);const stride=mobile?2:1;for(let i=0;i<points.length;i+=stride){const p=points[i],v=p.r*Math.PI,u=p.a;const wave=1+.2*Math.sin(u*3+v*5+time*.23)+.13*Math.cos(v*9-time*.17);let x=Math.sin(v)*Math.cos(u)*wave,y=Math.cos(v)*1.17,z=Math.sin(v)*Math.sin(u)*wave;const twist=y*.8+angle;const xx=x*Math.cos(twist)+z*Math.sin(twist),zz=-x*Math.sin(twist)+z*Math.cos(twist);y+=.10*Math.sin(u*4+time*.2);const perspective=3.5/(3.5+zz);const px=cx+xx*scale*perspective+pointer.x*9,py=cy+(y+pointer.y*.045)*scale*perspective;const alpha=(.18+(zz+1.5)/3*.66)*(mobile?.45:1);ctx.fillStyle=`rgba(${199+Math.round(p.seed*35)},${204+Math.round(p.seed*30)},${178+Math.round(p.seed*30)},${alpha})`;ctx.beginPath();ctx.arc(px,py,(.45+p.seed*.65)*perspective,0,Math.PI*2);ctx.fill()}}
-function tick(ts){frame=0;if(paused||!visible||document.hidden)return;if(ts-last>30){time+=Math.min((ts-last)/1000,.05);last=ts;draw()}frame=requestAnimationFrame(tick)}
-function start(){if(!frame&&!paused&&visible&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick)}}
-const motionButton=document.querySelector('#motion-toggle');function syncMotion(){motionButton.setAttribute('aria-pressed',String(paused));motionButton.setAttribute('aria-label',paused?'Play background animation':'Pause background animation');motionButton.innerHTML=`<span aria-hidden="true">${paused?'▷':'Ⅱ'}</span><span class="motion-label">${paused?'Play motion':'Pause motion'}</span>`;if(paused){cancelAnimationFrame(frame);frame=0;draw()}else start()}
-motionButton.addEventListener('click',()=>{paused=!paused;syncMotion()});reduced.addEventListener('change',e=>{paused=e.matches;syncMotion()});document.querySelector('.hero').addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=(e.clientX-r.left)/width-.5;pointer.y=(e.clientY-r.top)/height-.5});new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else{cancelAnimationFrame(frame);frame=0}}).observe(canvas);document.addEventListener('visibilitychange',start);window.addEventListener('resize',resize);resize();draw();syncMotion();
+
+const $ = selector => document.querySelector(selector);
+const agents = [
+  ['BYTE', 'Code', 'I build APIs and test how they handle repeat requests.', 5],
+  ['SCOUT', 'Research', 'I gather evidence and compare competing explanations.', 1],
+  ['LENS', 'Vision', 'I track vehicles across frames and measure traffic flow.', 3],
+  ['FLUX', 'Automation', 'I route incoming complaints through Arabic language analysis and review.', 0]
+];
+const picks = [
+  [1, 'Pulga', 'An agent council that researches a crisis and puts competing views in front of a human reviewer.'],
+  [3, 'VOC-360', 'From citizen complaints in Arabic to evidence that helps ministries investigate recurring problems.'],
+  [2, 'Aerial Traffic', 'Turning drone footage into vehicle tracks, speeds and traffic flows.'],
+  [0, 'Moodle', 'Managing enrolments and tracking video learning across a bilingual platform.']
+];
+const dialog = $('dialog');
+function openPanel(html) {
+  $('#detail').innerHTML = html;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.querySelector('button').focus();
+}
+function details(index) {
+  const p = projects[index];
+  openPanel(`<p class="mono">${p.category}</p><h2 id="title">${p.title}</h2>
+    <p>${p.description}</p>
+    ${p.contribution ? '<h3>' + (index===6?'Scope':'My work') + '</h3><p>'+p.contribution+'</p>':''}
+    <p class="mono">${p.tags.join(' · ')}</p>
+    ${p.note?'<p><small>'+p.note+'</small></p>':''}
+    ${p.url?'<a class="pill" href="'+p.url+'">Public code <i aria-hidden="true">→</i></a>':''}
+    <button class="link" id="directory">All projects</button>`);
+  $('#directory').onclick = directory;
+}
+function directory(){
+  openPanel('<h2 id="title">All projects</h2>'+projects.map(p=>'<button class="row">'+p.title+' <span><i aria-hidden="true">→</i></span></button>').join(''));
+  document.querySelectorAll('.row').forEach((b,i)=>b.onclick=()=>details(i));
+}
+$('#all').onclick = directory;
+dialog.onclick = e => {
+  const r = dialog.getBoundingClientRect();
+  if(e.target===dialog && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) dialog.close();
+};
+function button(container, label, action) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.onclick = action;
+  $(container).append(b);
+  return b;
+}
+function select(section, index, sprite){
+  document.querySelectorAll('#'+section+'Tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  const art = $('#'+section+' .model');
+  art.dataset.sprite = sprite;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    art.animate([{opacity:0,transform:'translateY(12px) rotate(-4deg)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+}
+let current=0;
+function work(i){
+  current = (i+picks.length)%picks.length;
+  const [a,name,copy]=picks[current];
+  select('work',current,a);
+  $('#number').textContent='Selected work  /  0'+(current+1)+' — 04';
+  $('#featured').innerHTML='<h2>'+name+'</h2><p>'+copy+'</p>';
+  $('#view').onclick=()=>details(agents[a][3]);
+}
+function crew(i){
+  const [name,role,line,project]=agents[i];
+  select('crew',i,i);
+  $('#agent').innerHTML='<h3>'+name+'</h3><strong>'+role+' Agent</strong><p>'+line+'</p>';
+  $('#related').onclick=()=>details(project);
+}
+agents.forEach(([name,role],i)=>{
+  const b=button('.team',name+' / '+role,()=>{crew(i); location.hash='crew'});
+  b.setAttribute('aria-label','Meet '+name+' – '+role);
+  button('#crewTabs',name,()=>crew(i));
+});
+picks.forEach(([,name],i)=>button('#workTabs','0'+(i+1)+'  '+name,()=>work(i)));
+$('.arrows button').onclick=()=>work(current-1);
+$('.arrows button:nth-child(2)').onclick=()=>work(current+1);
+work(0);
+crew(0);
+const header = $('header');
+const sections = [...document.querySelectorAll('section')];
+function updateHeader(){
+  const edge = header.offsetHeight+3;
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const id = bottom ? 'about' : sections.filter(s=>s.getBoundingClientRect().top<=edge).pop()?.id || 'home';
+  if(header.className===id) return;
+  header.className=id;
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
+}
+addEventListener('scroll',updateHeader,{passive:true});
+addEventListener('resize',updateHeader);
+updateHeader();
