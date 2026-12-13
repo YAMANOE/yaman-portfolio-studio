@@ -1,6 +1,6 @@
 # ORQEN — Yaman Obiedat
 
-[Open ORQEN](https://yaman-obiedat-portfolio.yamanobiedat108.chatgpt.site/) · [GitHub](https://github.com/YAMANOE) · [LinkedIn](https://www.linkedin.com/in/yaman-obiedat)
+[Open ORQEN](https://yamanoe.github.io/) · [GitHub](https://github.com/YAMANOE) · [LinkedIn](https://www.linkedin.com/in/yaman-obiedat)
 
 Static portfolio. Serve `dist/` with any static server. Run `node --check dist/app.js` after editing.
 
@@ -9,7 +9,7 @@ Static portfolio. Serve `dist/` with any static server. Run `node --check dist/a
 - The opening and closing portraits use assets/team.webp as one group with four agent hotspots. The central character and its badge link to Yaman’s LinkedIn profile. The SVG overlays in dist/faces.js register to the portrait at 820 units. Keep the portrait intact. Only the transition to a project uses the individual agents.webp sprites.
 - Check the character links, project directory, dialogs, email and social links on a phone and desktop before publishing.
 
-The public GitHub Pages workflow in YAMANOE/yaman-portfolio-studio deploys dist from codex/portfolio. The hosted Sites copy has independent access settings.
+The live site is served from the main branch of [YAMANOE.github.io](https://github.com/YAMANOE/YAMANOE.github.io). Publish the static files in dist to that repository’s root, retaining its redirects and sitemap.
 
 ## Interactive project scenes
 
