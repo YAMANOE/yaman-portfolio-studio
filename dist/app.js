@@ -34,116 +34,212 @@ const stories = {
   5: ['How do you count learning activity when the same event arrives twice?', 'I built enrolment APIs and made video event processing safe to repeat without double counting.', ['Check access','Deduplicate events','Measure watch time']]
 };
 const dialog = $('dialog');
-function openPanel(html) {
-  $('#detail').innerHTML = html;
-  if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-  dialog.querySelector('button').focus();
+const slugs=projects.map(p=>p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
+const featured=picks.map(p=>agents[p[0]][3]);
+const order=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))];
+const dest=id=>'#project/'+slugs[id];
+const art=i=>'<span class="art art'+i+'"></span>';
+const tags=p=>'<div class="tags">'+p.tags.map(tag=>'<span>'+tag+'</span>').join('')+'</div>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const root=document.documentElement;
+function motion(stop){
+ root.classList.toggle('still',stop);
+ const title=stop?'Enable motion':'Pause motion';
+ $('#motion').setAttribute('aria-label',title);
+ $('#motion').title=title;
+ window.dispatchEvent(new CustomEvent('motion',{detail:stop}));
 }
-function details(index) {
-  const p = projects[index];
-  openPanel(`<p class="mono">${p.category}</p><h2 id="title">${p.title}</h2>
-    <p>${p.description}</p>
-    ${stories[index] ? '<ol>'+stories[index][2].map(t=>'<li>'+t+'</li>').join('')+'</ol>' : ''}
-    ${p.contribution ? '<h3>' + (index===6?'Scope':'My work') + '</h3><p>'+p.contribution+'</p>':''}
-    <p class="mono">${p.tags.join(' · ')}</p>
-    ${p.note?'<p><small>'+p.note+'</small></p>':''}
-    ${p.url?'<a class="pill" href="'+p.url+'">Public code <i aria-hidden="true">→</i></a>':''}
-    <button class="link" id="directory">All projects</button>`);
-  $('#directory').onclick = directory;
+motion(reduce.matches);
+reduce.onchange=e=>motion(e.matches);
+$('#motion').onclick=()=>motion(!root.classList.contains('still'));
+function reveal(el){
+ if(!root.classList.contains('still'))el.animate([{opacity:.15,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'});
 }
-function directory(){
-  openPanel('<h2 id="title">All projects</h2><input id="search" aria-label="Search projects" type="search" placeholder="Search projects or tools…"><div id="results"></div>');
-  const search=$('#search');
-  function results(){
-    const list=$('#results');
-    list.replaceChildren();
-    projects.forEach((p,i)=>{
-      if(![p.title,p.description,p.category,...p.tags].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))return;
-      const row=button('#results','',()=>details(i));
-      row.className='row';
-      row.innerHTML='<span>'+p.title+'<small>'+p.category+'</small></span><i>→</i>';
-    });
-    if(!list.childElementCount)list.textContent='No matches. Try Python or traffic.';
-  }
-  search.oninput=results;
-  results();
-  search.focus({preventScroll:true});
+function mode(list){
+ $('#cards').hidden=list;
+ $('#archive').hidden=!list;
+ $('#gallery').setAttribute('aria-pressed',!list);
+ $('#list').setAttribute('aria-pressed',list);
+ if(list)$('#search').focus({preventScroll:true});
+ reveal(list?$('#archive'):$('#cards'));
 }
-$('#all').onclick = directory;
-dialog.onclick = e => {
-  const r = dialog.getBoundingClientRect();
-  if(e.target===dialog && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) dialog.close();
-};
-function button(container, label, action) {
-  const b = document.createElement('button');
-  b.textContent = label;
-  b.onclick = action;
-  $(container).append(b);
-  return b;
+$('#gallery').onclick=()=>mode(false);
+$('#list').onclick=()=>mode(true);
+$('#cards').innerHTML=featured.map((id,i)=>`<a class="card" href="${dest(id)}">
+<div class="poster">${art(i)}<b>View project <i>→</i></b></div>
+<div class="line"><div><small class="mono">0${i+1} / ${projects[id].category}</small><h3>${picks[i][1]}</h3></div><i>→</i></div></a>`).join('');
+function search(){
+ const q=$('#search').value.trim().toLowerCase();
+ $('#results').innerHTML=order.filter(id=>{
+  const p=projects[id];return [p.title,p.description,p.category,...p.tags].join(' ').toLowerCase().includes(q)
+ }).map(id=>`<a href="${dest(id)}" class="row"><span>${projects[id].title}</span><small class="mono">${projects[id].category}</small><i>→</i></a>`).join('')||'<p>No matches. Try Python or traffic.</p>';
 }
-function select(section, index, sprite){
-  document.querySelectorAll('#'+section+'Tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
-  const art = $('#'+section+' .model');
-  art.dataset.sprite = sprite;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    art.animate([{opacity:0,transform:'translateY(12px) rotate(-4deg)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
-}
-let current=0;
-function work(i){
-  current = (i+picks.length)%picks.length;
-  const [a,name,copy]=picks[current];
-  select('work',current,a);
-  $('#number').textContent='Selected work  /  0'+(current+1)+' — 04';
-  const stage=$('#diorama'), id=agents[a][3], story=stories[id];
-  stage.dataset.index=current;
-  stage.dispatchEvent(new Event('changeScene'));
-  $('#featured').innerHTML='<h2>'+name+'</h2><strong>'+story[0]+'</strong><p>'+story[1]+'</p><div class="tags">'+projects[id].tags.slice(0,3).map(t=>'<span>'+t+'</span>').join('')+'</div>';
-  stage.querySelector('canvas').setAttribute('aria-label',copy+' Drag or use arrow keys to rotate the scene.');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    $('#featured').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:380});
-  $('#view').onclick=()=>details(agents[a][3]);
-}
+$('#search').oninput=search;search();
+let activeCrew=0,activeProject=-1,loaded=false,origin=null;
 function crew(i){
-  const [name,role,line,project]=agents[i];
-  select('crew',i,i);
-  $('#agent').innerHTML='<h3>'+name+'</h3><strong>'+role+' Agent</strong><p>'+line+'</p>';
-  $('#related').innerHTML='Explore '+projects[project].title.split(' ')[0]+' <i>→</i>';
-  $('#related').onclick=()=>details(project);
+ activeCrew=i;
+ const [name,role,line,id]=agents[i];
+ $('#crew').dataset.agent=i;
+ document.querySelectorAll('#crewTabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('.crewStage .model').dataset.sprite=i;
+ $('#agent').innerHTML=`<div class="mono">${role} agent　/　0${i+1}</div><h3>${name}</h3><p>${line}</p><a class="pill" href="${dest(id)}">Explore ${picks[featured.indexOf(id)][1]} <i>→</i></a>`;
+ reveal($('#agent'));reveal($('.crewStage .model'));
 }
 agents.forEach(([name,role],i)=>{
-  const b=button('.team',name+' / '+role,()=>{crew(i); location.hash='crew'});
-  b.setAttribute('aria-label','Meet '+name+' – '+role);
-  const tab=button('#crewTabs',name,()=>crew(i));
-  tab.innerHTML='<span class="mini" data-sprite="'+i+'"></span>'+name;
+ const a=document.createElement('a');
+ a.className='pin p'+i;a.href='#crew';a.setAttribute('aria-label','Meet '+name+' – '+role);
+ a.innerHTML='<span>'+name+' / '+role+'</span>';a.onclick=()=>crew(i);$('.team').append(a);
+ const b=document.createElement('button');
+ b.innerHTML='<span data-sprite="'+i+'" class="mini"></span>'+name;
+ b.onclick=()=>crew(i);$('#crewTabs').append(b);
 });
-picks.forEach(([,name],i)=>button('#workTabs','0'+(i+1)+'  '+name,()=>work(i)));
-$('.arrows button').onclick=()=>work(current-1);
-$('.arrows button:nth-child(2)').onclick=()=>work(current+1);
-work(0);
 crew(0);
-const header = $('header');
-const sections = [...document.querySelectorAll('section')];
-function updateHeader(){
-  const edge = header.offsetHeight+3;
-  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const id = bottom ? 'about' : sections.filter(s=>s.getBoundingClientRect().top<=edge).pop()?.id || 'home';
-  if(header.className===id) return;
-  header.className=id;
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
+const stage=$('#diorama');
+const chapters=[
+ ['Check the story.', 'Two reports disagree about a road closure. SCOUT has a witness account and an older notice. What should happen before a briefing?', ['Compare both sources','Use the latest claim'],0,'The notice expired yesterday.','SCOUT flags the conflict for a human reviewer. I built the agent council and the review workflow in Pulga.'],
+ ['Find the pattern.', 'Three complaints say “no water”, “weak pressure” and “my tap is dry”. FLUX needs to investigate. Where should it start?', ['Close duplicate reports','Group and keep the evidence'],1,'One issue. Three accounts.','FLUX keeps every report linked to the investigation. In VOC-360 I connected complaint analysis to procedures and evidence checks.'],
+ ['Follow one car.', 'A yellow taxi appears in 18 frames as it crosses a junction. LENS needs to count vehicles. What counts as one crossing?', ['One tracked taxi','Each video frame'],0,'18 frames. One crossing.','LENS follows the same taxi through the junction. I worked on vehicle tracking, zone occupancy and speed calibration from aerial video.'],
+ ['Count it once.', 'A student watches 30 seconds. Their connection drops and the same playback event arrives twice. What should BYTE record?', ['60 seconds','30 seconds'],1,'One event. One entry.','BYTE recognizes the repeated event. I implemented video tracking in Moodle so a retry would not inflate watch time.']
+];
+const answers=[];
+let chapter=-1;
+function sceneFor(i){
+ stage.hidden=i<0;
+ if(i<0)return;
+ stage.dataset.index=i;
+ stage.querySelector('.model').dataset.sprite=picks[i][0];
+ if(!loaded){
+  const script=document.createElement('script');script.src='stage.js';document.body.append(script);loaded=true;
+ }
+ stage.dispatchEvent(new Event('changeScene'));
 }
-addEventListener('scroll',updateHeader,{passive:true});
-addEventListener('resize',updateHeader);
-updateHeader();
-const clock = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Amman'});
+function go(n){
+ history.replaceState(history.state,'','#tour/'+(n+1));route();
+}
+function playChapter(i){
+ chapter=i;
+ const end=i===4;
+ dialog.dataset.chapter=i;
+ $('#stops').replaceChildren();
+ ['Scout','Flux','Lens','Byte','Yaman'].forEach((name,k)=>{
+  const b=document.createElement('button');
+  b.textContent=name;b.onclick=()=>go(k);
+  b.setAttribute('aria-current',k===i?'step':'false');
+  if(answers[k]!=null)b.className='done';
+  $('#stops').append(b);
+ });
+ $('#prev').disabled=i===0;
+ $('#skip').textContent=end?'Replay':'Skip →';
+ $('#skip').onclick=()=>{if(end)answers.length=0;go(end?0:i+1)};
+ $('#advance').textContent=end?'View all work ↓':i===3?'Meet Yaman →':'Next →';
+ $('#advance').onclick=()=>end?finish('work'):go(i+1);
+ $('#body').replaceChildren();
+ if(end){
+  stage.hidden=true;
+  $('#copyBlock').innerHTML='<div class="mono">Behind the crew / Amman, Jordan</div><h2 id="title">I’m Yaman.</h2><p>You’ve met the crew. I build the systems behind them, from Arabic language tools to traffic analysis.</p><div class="actions"><a class="pill" href="mailto:yamanobiedat5@gmail.com">Let’s talk →</a><a href="https://github.com/YAMANOE">GitHub <i>→</i></a></div>';
+  $('#body').innerHTML='<img alt="ORQEN and the crew" src="assets/team.webp">';
+ }else{
+  const [title,brief,options,correct,result,why]=chapters[i];
+  const [a,project]=picks[i];
+  const answered=answers[i]!=null;
+  $('#copyBlock').innerHTML=`<div class="mono">0${i+1} / ${agents[a][0]}　·　${project}</div>
+  <h2 id="title" tabindex="-1">${answered?result:title}</h2>
+  <p>${answered?why:brief}</p><div id="choices"></div>`;
+  if(answered){
+   $('#choices').innerHTML=`<strong>${answers[i]===correct?'Exactly.':'The better option here'}　/　${options[correct]}</strong><button id="retry">Try again</button><a class="pill" href="${dest(featured[i])}">See ${project} →</a>`;
+   $('#retry').onclick=()=>{delete answers[i];playChapter(i)};
+  }else options.forEach((option,j)=>{
+   const b=document.createElement('button');
+   b.textContent=option;
+   b.onclick=()=>{answers[i]=j;playChapter(i);$('#advance').focus({preventScroll:true})};
+   $('#choices').append(b);
+  });
+  stage.dataset.solved=String(answered);
+  sceneFor(i);
+ }
+ dialog.scrollTop=0;
+ if(!root.classList.contains('still')){
+  $('article').animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+ }
+}
+function finish(anchor){
+ history.replaceState(null,'','#'+anchor);route();$('#'+anchor).scrollIntoView();
+}
+$('#exit').onclick=()=>finish('home');
+$('#prev').onclick=()=>go(chapter-1);
+dialog.addEventListener('keydown',e=>{
+ if(chapter<0||e.target.tagName==='CANVAS'||e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight'&&chapter<4)go(chapter+1);
+ if(e.key==='ArrowLeft'&&chapter>0)go(chapter-1);
+});
+
+function route(){
+ const touring=/^#tour[/][1-5]$/.test(location.hash);
+ dialog.classList.toggle('tour',touring);
+ $('.bar').hidden=touring;
+ $('.tourBar').hidden=$('.tourFoot').hidden=!touring;
+ if(touring){
+  if(!dialog.open){origin=document.activeElement;dialog.showModal()}
+  playChapter(Number(location.hash.at(-1))-1);return;
+ }
+ chapter=-1;
+ const id=slugs.indexOf(location.hash.slice(9));
+ if(!location.hash.startsWith('#project/')||id<0){
+  if(dialog.open){dialog.close();origin?.focus({preventScroll:true});origin=null}
+  return;
+ }
+ const p=projects[id],story=stories[id],i=featured.indexOf(id);
+ activeProject=id;
+ if(!dialog.open){origin=document.activeElement;dialog.showModal()}
+ $('#copy').textContent='Copy link';
+ $('#copyBlock').innerHTML=`<div class="mono">${p.category}</div><h2 id="title">${p.title}</h2>
+ <p>${story?story[0]:p.description}</p>${tags(p)}`;
+ stage.dataset.solved='false';
+ sceneFor(i);
+ const next=order[(order.indexOf(id)+1)%order.length];
+ $('#body').innerHTML=`${story?'<ol>'+story[2].map(t=>'<li>'+t+'</li>').join('')+'</ol><p>'+p.description+'</p>':''}
+ ${p.contribution?'<h3>'+(id===6?'Scope':'My contribution')+'</h3><p>'+p.contribution+'</p>':''}
+ ${p.note?'<small>'+p.note+'</small>':''}
+ ${p.url?'<a class="pill" href="'+p.url+'">View source <i>→</i></a>':''}
+ <button class="more">Next　/　${projects[next].title} →</button>`;
+ $('#next').onclick=$('.more').onclick=()=>{history.replaceState(history.state,'',dest(next));route()};
+ dialog.scrollTop=0;$('#back').focus({preventScroll:true});reveal($('article'));
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#project/"],a[href^="#tour/"]');
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();if(a.hash==='#tour/1')answers.length=0;history.pushState({fromPortfolio:true},'',a.hash);route();
+});
+function back(){
+ if(chapter>=0)finish('home');
+ else if(history.state?.fromPortfolio)history.back();
+ else{history.replaceState(null,'','#work');route();$('#work').scrollIntoView()}
+}
+$('#back').onclick=back;
+dialog.oncancel=e=>{e.preventDefault();back()};
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);$('#copy').textContent='Copied ✓'}
+ catch{window.prompt('Copy project link',location.href)}
+};
+addEventListener('hashchange',route);route();
+const sections=[...document.querySelectorAll('section')];
+function scrollState(){
+ const y=$('header').offsetHeight+12;
+ const id=scrollY+innerHeight>=root.scrollHeight-2?'about':sections.filter(s=>s.getBoundingClientRect().top<=y).pop()?.id||'home';
+ $('header').className=id;
+ $('#progress').style.transform='scaleX('+(scrollY/Math.max(1,root.scrollHeight-innerHeight))+')';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
+}
+addEventListener('scroll',scrollState,{passive:true});addEventListener('resize',scrollState);scrollState();
+const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Amman'});
 function tick(){$('time').textContent=clock.format(new Date())}
-tick();
-setInterval(tick,30000);
-const nearWork=new IntersectionObserver(([e])=>{
- if(!e.isIntersecting)return;
- nearWork.disconnect();
- const script=document.createElement('script');
- script.src='stage.js';
- document.body.append(script);
-},{rootMargin:'700px'});
-nearWork.observe($('#work'));
+tick();setInterval(tick,30000);
+const follower=$('.follower');
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||root.classList.contains('still'))return;
+ const x=e.clientX/innerWidth*2-1,y=e.clientY/innerHeight*2-1;
+ $('.eyes').style.translate=x*12+'% '+y*14+'%';
+ follower.style.translate=(e.clientX+16)+'px '+(e.clientY+14)+'px';
+ follower.classList.toggle('show',!e.target.closest('button,a,input,dialog'));
+});
+document.documentElement.onpointerleave=()=>follower.classList.remove('show');

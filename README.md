@@ -4,7 +4,7 @@ Static portfolio. Serve `dist/` with any static server. Run `node --check dist/a
 
 - Edit the twelve project records, featured order and character associations in `dist/app.js`. The numeric references are zero-based array positions. Keep the distinction between project contributions, course projects and system descriptions.
 - Update the introduction, navigation and contact links in `dist/index.html`.
-- The transparent team illustration uses four focusable buttons. The four project scenes share a 2×2 WebP sprite sheet, ordered BYTE, SCOUT, LENS, FLUX. Their transitions respect reduced motion.
+- The transparent team illustration uses four focusable links. The four crew illustrations share a 2×2 WebP sprite sheet, ordered BYTE, SCOUT, LENS, FLUX. Their transitions respect reduced motion.
 - Check the character links, project directory, dialogs, email and social links on a phone and desktop before publishing.
 
 The public GitHub Pages workflow in YAMANOE/yaman-portfolio-studio deploys dist from codex/portfolio. The hosted Sites copy has independent access settings.
@@ -21,3 +21,13 @@ npx --no-install esbuild src/scenes.js --bundle --minify --legal-comments=inline
 ```
 
 Inter Tight and Three.js licenses are under dist/assets.
+
+## Gallery and navigation
+
+Project links use hashes such as `#project/pulga`. Selecting a project creates a history entry, Next replaces it, and Back returns to the originating list. Project cover art uses a 2×2 sheet in featured order. Agent motion responds to pointer position, with a global motion switch and local scene controls.
+
+The globe uses a dot sample from Natural Earth land geometry distributed by world-atlas. The routes and pins are illustrative. Regenerate the sample with world-atlas 2 and topojson-client 3 installed using `node src/land.cjs > src/land.json` before rebuilding the scene bundle.
+
+## Guided visit
+
+Start at `#tour/1`. Each of four hypothetical decisions leads to an explanation and the corresponding case. The final stop is the contact screen. Answers stay in memory only. The chapter selector and left/right keys change scenes. Arrow keys on the canvas rotate the model. Each project linked from the tour returns to its chapter through Back.

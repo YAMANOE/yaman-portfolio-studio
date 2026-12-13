@@ -13,53 +13,53 @@
 </head>
 <body>
 <header>
-<a class="logo" href="#home">ORQEN <img alt="" src="assets/hood.svg"></a>
+<a class="brand" href="#home"><img src="assets/hood.svg" alt="">ORQEN</a>
 <nav><a href="#work">Work</a><a href="#crew">Crew</a><a href="#about">About</a></nav>
-<a class="contact" href="mailto:yamanobiedat5@gmail.com">Let’s talk <i aria-hidden="true">→</i></a>
+<div class="actions"><button id="motion" aria-label="Pause motion" title="Pause motion"></button><a class="outline" href="mailto:yamanobiedat5@gmail.com">Let’s talk <i>→</i></a></div>
+<div id="progress"></div>
 </header>
 <main>
 <section id="home">
 <div class="intro">
-<p class="mono">Yaman Obiedat / AI engineer</p>
+<div class="mono">Yaman Obiedat　/　AI engineer</div>
 <h1><span>One engineer.</span><span>Multiple</span><span>agents.</span></h1>
-<a class="pill" href="#work">Explore work ↓</a> <a class="hub" href="https://github.com/YAMANOE">GitHub <i>→</i></a>
+<div class="actions"><a class="pill" href="#tour/1">Start the tour →</a><a href="#work">View work ↓</a></div>
 </div>
-<div class="team"><img src="assets/team.webp" width="1254" height="1254" alt="ORQEN and four robot companions. Choose a character to discover a skill." fetchpriority="high"></div>
+<div class="team"><img src="assets/team.webp" alt="ORQEN surrounded by four robot companions" fetchpriority="high" width="1254" height="1254"><div class="mask"><div class="eyes"></div></div></div>
 </section>
-<div class="belt mono"><span>Amman, Jordan <time></time></span><a href="#crew">Meet the crew ↓</a></div>
+<div class="belt mono"><span>Amman, Jordan　<time></time></span><a href="#crew">Meet the crew ↓</a></div>
 <section id="work">
-<div class="tabs" id="workTabs"></div>
-<div class="stage">
-<div><div class="mono" id="number"></div>
-<div id="featured" aria-live="polite"></div>
-<button class="pill" id="view">Case study <i aria-hidden="true">→</i></button>
-<div class="arrows"><button aria-label="Previous project">←</button><button aria-label="Next project">→</button><button class="link" id="all">All 12 projects</button></div>
-</div>
-<div id="diorama">
-<div class="model" aria-hidden="true"></div>
-<canvas aria-label="Rotate project scene by dragging or using the left and right arrows" tabindex="0"></canvas>
-<div class="controls"><span class="mono">↔ Drag to rotate</span><button class="pause">Pause</button><button class="reset">Reset</button></div>
-</div>
-</div>
+<div class="line"><div><div class="mono">01 / Portfolio</div><h2>Selected work<span>.</span></h2></div>
+<div class="switch"><button aria-pressed="true" id="gallery">Gallery</button><button aria-pressed="false" id="list">All 12</button></div></div>
+<div id="cards"></div>
+<div id="archive" hidden><input type="search" id="search" placeholder="Search by project, skill or technology" aria-label="Search projects"><div id="results"></div></div>
 </section>
 <section id="crew">
-<div class="stage">
-<div><h2>Meet the crew<span>.</span></h2>
-<div id="agent" aria-live="polite"></div>
-<button id="related" class="pill">See project <i aria-hidden="true">→</i></button>
-</div>
-<div class="model" aria-hidden="true"></div>
-</div>
-<div class="tabs" id="crewTabs"></div>
+<div class="mono">02 / The crew</div>
+<h2>Pick your agent<span>.</span></h2>
+<div id="crewTabs"></div>
+<div class="crewStage"><div class="model"></div><div id="agent" aria-live="polite"></div></div>
 </section>
 <section id="about">
-<div><p class="mono">Behind ORQEN</p><h2>Hi, I’m Yaman.</h2></div>
-<div><p>I’m an AI systems engineer in Amman, Jordan. ORQEN is my way of showing how I work. Each character represents a different part of the job.</p>
-<p>I build tools that help people investigate a complaint in Arabic, check the evidence behind a report, or understand traffic from video.</p>
-<p class="mono">Data Science &amp; AI · Yarmouk University<br>AI Development · 9xAI at HTU</p>
-<a class="pill" href="mailto:yamanobiedat5@gmail.com">Let’s talk <i aria-hidden="true">→</i></a></div>
+<div class="mono">03 / Behind ORQEN</div>
+<h2>Hi, I’m Yaman.</h2>
+<div class="bio"><p>I’m an AI systems engineer in Amman, Jordan. I build tools that help people investigate complaints in Arabic, check evidence in crisis reports and measure traffic from drone footage.</p>
+<div><p>Data Science &amp; AI · Yarmouk University<br>AI Development · 9xAI at HTU</p>
+<a class="pill" href="mailto:yamanobiedat5@gmail.com">Let’s talk <i>→</i></a></div></div>
 </section>
 </main>
-<footer><a href="#home">ORQEN ↑</a><a href="https://github.com/YAMANOE">GitHub <i aria-hidden="true">→</i></a><a href="https://www.linkedin.com/in/yaman-obiedat">LinkedIn <i aria-hidden="true">→</i></a></footer>
-<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close" autofocus>×</button></form><div id="detail"></div></dialog>
+<footer><a href="#home">ORQEN ↑</a><a href="https://github.com/YAMANOE">GitHub <i>→</i></a><a href="https://www.linkedin.com/in/yaman-obiedat">LinkedIn <i>→</i></a></footer>
+<dialog aria-labelledby="title">
+<div class="tourBar" hidden><button id="exit">× Exit tour</button><div id="stops"></div><button id="skip">Skip →</button></div><div class="bar"><button id="back">← Back</button><button id="copy">Copy link</button><button id="next">Next →</button></div>
+<article>
+<div id="copyBlock"></div>
+<div id="diorama">
+<div class="model"></div>
+<canvas aria-label="Drag or use left and right keys to rotate the model" tabindex="0"></canvas>
+<div class="controls"><span class="mono">Drag to rotate</span><button class="pause">Pause</button><button class="reset">Reset</button></div>
+</div>
+<div id="body"></div>
+</article><div class="tourFoot" hidden><button id="prev">← Previous</button><span class="mono">Interactive demo</span><button id="advance">Next →</button></div>
+</dialog>
+<div class="follower" aria-hidden="true"><b></b></div>
 </body></html>
