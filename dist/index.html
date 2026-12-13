@@ -7,6 +7,7 @@
 <title>ORQEN — Yaman Obiedat · AI Systems Engineer</title>
 <meta name="description" content="Explore Yaman Obiedat’s work in multi-agent research, computer vision, Arabic NLP and software engineering in Amman, Jordan.">
 <link rel="icon" href="assets/hood.svg">
+<link rel="preload" href="assets/type.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
@@ -20,35 +21,39 @@
 <section id="home">
 <div class="intro">
 <p class="mono">Yaman Obiedat / AI engineer</p>
-<h1>One engineer.<br>Multiple<br>agents.</h1>
-<a class="pill" href="#work">Explore work ↓</a>
+<h1><span>One engineer.</span><span>Multiple</span><span>agents.</span></h1>
+<a class="pill" href="#work">Explore work ↓</a> <a class="hub" href="https://github.com/YAMANOE">GitHub <i>→</i></a>
 </div>
 <div class="team"><img src="assets/team.webp" width="1254" height="1254" alt="ORQEN and four robot companions. Choose a character to discover a skill." fetchpriority="high"></div>
 </section>
-<div class="belt mono"><span>Work　/　Crew　/　About</span><a href="#crew">Meet the crew ↓</a></div>
+<div class="belt mono"><span>Amman, Jordan <time></time></span><a href="#crew">Meet the crew ↓</a></div>
 <section id="work">
+<div class="tabs" id="workTabs"></div>
 <div class="stage">
 <div><div class="mono" id="number"></div>
 <div id="featured" aria-live="polite"></div>
-<button class="pill" id="view">View project <i aria-hidden="true">→</i></button>
-<div class="arrows"><button aria-label="Previous project">←</button><button aria-label="Next project">→</button><button class="link" id="all">All projects</button></div>
+<button class="pill" id="view">Case study <i aria-hidden="true">→</i></button>
+<div class="arrows"><button aria-label="Previous project">←</button><button aria-label="Next project">→</button><button class="link" id="all">All 12 projects</button></div>
 </div>
+<div id="diorama">
 <div class="model" aria-hidden="true"></div>
+<canvas aria-label="Rotate project scene by dragging or using the left and right arrows" tabindex="0"></canvas>
+<div class="controls"><span class="mono">↔ Drag to rotate</span><button class="pause">Pause</button><button class="reset">Reset</button></div>
 </div>
-<div class="tabs" id="workTabs"></div>
+</div>
 </section>
 <section id="crew">
 <div class="stage">
 <div><h2>Meet the crew<span>.</span></h2>
 <div id="agent" aria-live="polite"></div>
-<button id="related" class="pill">See my work <i aria-hidden="true">→</i></button>
+<button id="related" class="pill">See project <i aria-hidden="true">→</i></button>
 </div>
 <div class="model" aria-hidden="true"></div>
 </div>
 <div class="tabs" id="crewTabs"></div>
 </section>
 <section id="about">
-<div><p class="mono">03 / 03　 Behind ORQEN</p><h2>Hi, I’m Yaman.</h2></div>
+<div><p class="mono">Behind ORQEN</p><h2>Hi, I’m Yaman.</h2></div>
 <div><p>I’m an AI systems engineer in Amman, Jordan. ORQEN is my way of showing how I work. Each character represents a different part of the job.</p>
 <p>I build tools that help people investigate a complaint in Arabic, check the evidence behind a report, or understand traffic from video.</p>
 <p class="mono">Data Science &amp; AI · Yarmouk University<br>AI Development · 9xAI at HTU</p>
