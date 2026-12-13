@@ -1,3 +1,4 @@
+import {chapters} from './chapters.js';
 import land from './land.json';
 import {software} from './software.js';
 import * as T from 'three';
@@ -219,7 +220,10 @@ function make(i){
  box(p,orange,0,-.18,0,5.48,.07,4.57,.03);
  box(p,ivory,0,.01,0,5.42,.15,4.53,.07);
  label(p,['01 / PULGA','02 / VOC-360','03 / TRAFFIC','04 / MOODLE'][i],0,-.31,2.284,1.62,.22);
- motions.push(bot(p,i,-1.34,-.7));
+ const actor=group(p),bay=group(p);
+ Object.assign(data,{actor,bay});
+ motions.push(bot(actor,i,-1.34,-.7));
+ const start=p.children.length;
  if(i===0){
   const globe=group(p,1.16,1.57,.33);globe.userData.hit='globe';data.globe=globe;
   disc(p,steel,1.16,.19,.33,.85,.23);
@@ -355,6 +359,7 @@ function make(i){
    box(reticle,orange,.436*a,0,.36*b,.23,.065,.084);
   }
   const line=box(p,yellow,.62,.151,1.57,.07,.015,.72);
+  Object.assign(data,{badge,reticle,line,sweep});
   motions.push((t,g)=>{
    const target=sequence?chosen:2;
    const x=carAt(target,g.road);
@@ -416,7 +421,8 @@ function make(i){
    motions.push((t,g)=>{
     const merge=smooth(.3,.68,g.u),appear=smooth(.01,.18,g.u),leave=smooth(.87,1,g.u);
     tile.userData.id=j;tile.userData.hit="tile";tile.position.set(.89+(j?1:-1.6)*(1-merge),.235+Math.sin(merge*Math.PI)*(j?.64:.16),0);
-    tile.scale.setScalar(.001+appear*(1-leave)*(j?1-merge:1));
+    const delivery=host.dataset.position!==undefined&&j?smooth(.18,.82,Number(host.dataset.position)):1;
+    tile.scale.setScalar(.001+appear*(1-leave)*(j?1-merge:1)*delivery);
    });
   }
   motions.push((t,g)=>{
@@ -429,6 +435,7 @@ function make(i){
    motions.push((t,g)=>{bar.scale.x=.16+.72*smooth(.19+j*.09,.71+j*.08,g.u);bar.position.x=.95*(bar.scale.x-1)});
   }
  }
+ for(const part of p.children.slice(start))bay.add(part);
  return data;
 }
 
@@ -511,8 +518,31 @@ function placeDot(){
  indicator.style.left=(pos.x+1)*50+'%';
  indicator.style.top=(1-pos.y)*50+'%';
 }
+function readFrame(s){
+ if(!active.reader)active.reader=chapters(index,active,{box,disc,group,ball,hoop,label,bot,smooth,orange,ivory,black,green,yellow,steel});
+ sequence=true;reported=true;robotTap=index===0;chosen=[0,1,2,0][index];
+ const u=[.04+.76*smooth(0,.45,s),.045+.59*smooth(0,.59,s),.06+.63*smooth(.18,2.12,s),
+  .16+.13*smooth(0,1,s)+.54*smooth(1.04,2.13,s)][index];
+ const gesture=lastPose=action(u),arrive=paused||drag?1:smooth(0,.83,time-entrance);
+ if(index===3){
+  gesture.press=Math.max(gesture.press,Math.max(0,1-3*Math.abs(s-1)));
+  // Land the jump again as the saved record appears.
+  gesture.third*=1-smooth(2.12,2.85,s);
+ }
+ if(index===0)gesture.third=smooth(2.64,2.98,s);
+ if(index===2)gesture.taxi=-1.72+3.36*smooth(.31,2.26,s);
+ active.motions.forEach(fn=>fn(time,gesture));
+ const {zoom,overhead}=active.reader(time,s,gesture);
+ const twist=index===0?.65*zoom:.17*Math.sin(s*3.2);
+ active.p.rotation.set(pitch+.05+.11*Math.sin(s*1.37)+overhead*.7,yaw+twist+s*.13-.57*(1-arrive),0);
+ active.p.position.set(-zoom*.57,-.18*gesture.lift+.48*overhead,0);
+ camera.zoom=.95+.12*arrive+.19*zoom+.03*Math.cos(s*3)-.13*overhead;
+ camera.updateProjectionMatrix();
+ renderer.render(scene,camera);
+}
 function render(){
  if(!active)return;
+ if(host.dataset.position!==undefined)return readFrame(Number(host.dataset.position));
  const arrived=paused||drag?1:Math.min(1,(time-entrance)/.96);
  const ease=1-(1-arrived)**3;
  const goal=sequence?1:0;
@@ -560,12 +590,27 @@ function restore(manual=false){
  cycle=idleLengths[index];startTime=time-(paused?.36*cycle:0);
  host.dispatchEvent(new CustomEvent('resetDemo',{detail:{manual}}));
 }
+function clearStage(){
+ if(!active)return;
+ active.reader?.(time,0,action(0));
+ if(active.cars)active.cars[0].visible=true;
+ active.actor.position.set(0,0,0);active.actor.rotation.set(0,0,0);
+ active.bay.visible=true;active.bay.scale.setScalar(1);active.bay.rotation.set(0,0,0);
+ active.p.position.set(0,0,0);
+}
+host.addEventListener('leaveStory',()=>{clearStage();restore();start()});
+host.addEventListener('scrubStory',()=>{if(paused||!visible)render()});
 function show(i){
  if(active)active.p.visible=false;
  index=i;
  active=cache[i]??=make(i);
  active.p.visible=true;
- entrance=time;restore();start();
+ entrance=time;restore();
+ if(host.dataset.position!==undefined){
+  host.dataset.arrival='false';
+  fromGlobe.identity();mailStart.set(-1.66,.84,1.15);roadStart=.1;
+ }
+ start();
  if(host.dataset.arrival==='true'){
   host.dataset.arrival='false';
   if(!paused)perform({hit:'robot'},true);
@@ -618,6 +663,9 @@ function perform(target,arrival=false){
  if(!arrival)host.dispatchEvent(new Event('played'));
  start();
 }
+host.addEventListener('tourDemo',()=>{
+ if(active&&!sequence&&host.dataset.position===undefined)perform({hit:'robot'});
+});
 pause.onclick=()=>setPause(!paused);
 window.addEventListener('motion',e=>setPause(e.detail));
 host.querySelector('.reset').onclick=()=>{entrance=time-2;restore(true);start()};
@@ -633,7 +681,7 @@ canvas.onpointermove=e=>{
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
  if(!advanced&&Math.hypot(dx,dy)<6)return;
  advanced=true;
- if(['city','globe'].includes(drag.target.hit)){
+ if(host.dataset.position===undefined&&['city','globe'].includes(drag.target.hit)){
   freeGlobe=true;
   const spin=new T.Quaternion().setFromEuler(new T.Euler(dy*.012,dx*.016,0));
   active.globe.quaternion.copy(spin).multiply(drag.world);
@@ -646,6 +694,7 @@ canvas.onpointerup=e=>{
  if(!drag||e.pointerId!==drag.id)return;
  const target=drag.target;
  drag=null;
+ if(!advanced&&host.dataset.position!==undefined){host.dispatchEvent(new Event('inspectStory'));return}
  if(!advanced&&target.hit!=='floor')perform(target);
  else if(paused)render();
 };
@@ -654,9 +703,10 @@ canvas.onkeydown=e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault();yaw+=e.key==='ArrowLeft'?-.25:.25;render()
  }
- if(e.key==='Home'){restore(true);start()}
+ if(e.key==='Home'&&host.dataset.position===undefined){restore(true);start()}
  if(e.key==='Enter'||e.key===' '){
   e.preventDefault();
+  if(host.dataset.position!==undefined){host.dispatchEvent(new Event("inspectStory"));return}
   const choices=[[0,1,2,3,4,5,6,7],[1,0,2],[2,1,0,3],[0]][index];
   perform({hit:'keyboard',id:choices[keyboardPick++%choices.length]});
  }

@@ -5,7 +5,7 @@ export function software(canvas){
  let frame,depth,w,h;
  const key=new Vector3(-4,8,5).normalize(), rim=new Vector3(4,4,-5).normalize();
  const normal=new Matrix3(),clip=new Matrix4(),point=new Vector3(),n=new Vector3(),color=new Color();
- const verts=new WeakMap();
+ const verts=new WeakMap(),labels=new WeakMap();
  function render(scene,camera){
   if(!frame)return;
   const pixels=frame.data;
@@ -13,7 +13,15 @@ export function software(canvas){
   scene.updateMatrixWorld();camera.updateMatrixWorld();
   const vp=new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
   scene.traverseVisible(m=>{
-   if(!m.isMesh||m.material.map)return;
+   if(!m.isMesh)return;
+   // The only mapped surfaces are planar text labels. Orthographic
+   // projection lets us interpolate their UVs directly in screen space.
+   const map=m.material.map;
+   if(map&&!labels.has(map)){
+    const image=map.image;
+    labels.set(map,image.getContext('2d').getImageData(0,0,image.width,image.height));
+   }
+   const label=map&&labels.get(map);
    const g=m.geometry,pos=g.attributes.position,normals=g.attributes.normal;
    if(!verts.has(g))verts.set(g,new Float32Array(pos.count*4));
    const v=verts.get(g);
@@ -39,6 +47,14 @@ export function software(canvas){
      if(u<-.00001||t<-.00001||s<-.00001)continue;
      const z=v[a+2]*s+v[b+2]*u+v[c+2]*t,at=j*w+k;
      if(z>=depth[at])continue;
+     if(label){
+      const uv=g.attributes.uv.array,ia=a/2,ib=b/2,ic=c/2;
+      const tx=Math.floor((uv[ia]*s+uv[ib]*u+uv[ic]*t)*label.width);
+      const ty=Math.floor((1-uv[ia+1]*s-uv[ib+1]*u-uv[ic+1]*t)*label.height);
+      if(!(label.data[4*(ty*label.width+tx)+3]>92))continue;
+      pixels[4*at]=255;pixels[4*at+1]=240;pixels[4*at+2]=210;pixels[4*at+3]=255;
+      depth[at]=z;continue;
+     }
      depth[at]=z;
      const light=v[a+3]*s+v[b+3]*u+v[c+3]*t;
      pixels[4*at]=red*light;pixels[4*at+1]=green*light;pixels[4*at+2]=blue*light;pixels[4*at+3]=255;
