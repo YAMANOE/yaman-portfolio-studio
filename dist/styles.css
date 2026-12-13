@@ -375,6 +375,17 @@ dialog,.tour{overflow-x:hidden;overflow-y:auto}
 .identity:is(:hover,:focus-visible) .networkMark{color:white;background:#0a66c2;transform:translateY(-2px) scale(1.12)}
 .identity:is(:hover,:focus-visible) .networkLabel{opacity:1;transform:none}
 .identity:focus-visible .networkMark{outline:3px solid #fff;outline-offset:4px}
+/* Only the opening portrait hides LinkedIn. Match the tilted black face. */
+.team .identity{pointer-events:none;clip-path:none}
+.team .identity::before{content:"";position:absolute;left:35%;top:30%;width:33%;height:21%;border-radius:50%;rotate:-23deg;pointer-events:auto}
+.team .identity .networkMark{opacity:0;transform:translateY(5px) scale(.78);animation:none}
+.team .identity:is(:hover,:focus-visible,:active) .networkMark{opacity:1;transform:translateY(-2px) scale(1.12);color:white;background:#0a66c2}
+/* Keep the link reachable while moving down from the face to the badge. */
+.team .identity:hover::after{content:"";position:absolute;left:42%;top:40%;width:13%;height:35%;pointer-events:auto}
+.team .identity:hover :is(.networkMark,.networkLabel){pointer-events:auto}
+@media(hover:none){
+ .team .identity:not(:active,:focus-visible) :is(.networkMark,.networkLabel){opacity:0}
+}
 :is(.team,.reunion):has(.identity:is(:hover,:focus-visible)) .blink{animation:smile 1.6s infinite;filter:drop-shadow(0 0 7px #ffc14f)}
 .contacts,.contacts :is(a,button){display:flex;align-items:center}
 .contacts{margin-top:1.7em;gap:1.3em;font-size:clamp(14px,1.14vw,19px);flex-wrap:wrap}
