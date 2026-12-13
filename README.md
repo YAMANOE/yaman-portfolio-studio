@@ -1,10 +1,12 @@
 # ORQEN — Yaman Obiedat
 
+[Open ORQEN](https://yaman-obiedat-portfolio.yamanobiedat108.chatgpt.site/) · [GitHub](https://github.com/YAMANOE) · [LinkedIn](https://www.linkedin.com/in/yaman-obiedat)
+
 Static portfolio. Serve `dist/` with any static server. Run `node --check dist/app.js` after editing.
 
 - Edit the twelve project records, featured order and character associations in `dist/app.js`. The numeric references are zero-based array positions. Keep the distinction between project contributions, course projects and system descriptions.
 - Update the introduction, navigation and contact links in `dist/index.html`.
-- The transparent team illustration uses four focusable links. The four crew illustrations share a 2×2 WebP sprite sheet, ordered BYTE, SCOUT, LENS, FLUX. Their transitions respect reduced motion.
+- The opening and closing portraits use assets/team.webp as one group with four agent hotspots. The central character and its badge link to Yaman’s LinkedIn profile. The SVG overlays in dist/faces.js register to the portrait at 820 units. Keep the portrait intact. Only the transition to a project uses the individual agents.webp sprites.
 - Check the character links, project directory, dialogs, email and social links on a phone and desktop before publishing.
 
 The public GitHub Pages workflow in YAMANOE/yaman-portfolio-studio deploys dist from codex/portfolio. The hosted Sites copy has independent access settings.
@@ -30,4 +32,8 @@ The globe uses a dot sample from Natural Earth land geometry distributed by worl
 
 ## Guided visit
 
-Start at `#tour/1`. Each of four hypothetical decisions leads to an explanation and the corresponding case. The final stop is the contact screen. Answers stay in memory only. The chapter selector and left/right keys change scenes. Arrow keys on the canvas rotate the model. Each project linked from the tour returns to its chapter through Back.
+Start at `#tour/1` or `?tour=1`. The stages are SCOUT, FLUX, LENS, BYTE, and Yaman. Scroll, use chapter links, or press Left and Right outside the canvas. Each project linked from the tour returns to its chapter through Back. The desktop stage remains pinned while the chapter text scrolls. Narrow layouts keep the stage in the active chapter.
+
+Click a robot or a prop in the 3D view. SCOUT turns to Amman when tapped. Dragging the globe rotates it and tapping its surface selects the nearest of eight sample cities. FLUX routes the selected letter. LENS follows the selected vehicle to the counting line. BYTE processes a duplicate watch event once. These are fictional demonstrations. Findings and visited missions are local to the current page. Replay clears the tour.
+
+The 3D canvas accepts Enter or Space to step through objects, arrows to turn and Home to reset. With motion paused, interactions reveal their final state directly. Scenes resume their idle work after the action while the example remains readable. Run node --check on dist/faces.js, dist/app.js and the rebuilt dist/stage.js before publishing.

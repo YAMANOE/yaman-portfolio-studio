@@ -6,16 +6,24 @@
 <meta name="theme-color" content="#ff500e">
 <title>ORQEN — Yaman Obiedat · AI Systems Engineer</title>
 <meta name="description" content="Explore Yaman Obiedat’s work in multi-agent research, computer vision, Arabic NLP and software engineering in Amman, Jordan.">
+<link rel="canonical" href="https://yaman-obiedat-portfolio.yamanobiedat108.chatgpt.site/">
+<meta property="og:title" content="ORQEN · Yaman Obiedat">
+<meta property="og:type" content="website">
+<meta property="og:description" content="One engineer. Four interactive agents. Explore my work in AI, computer vision and software engineering.">
+<meta property="og:url" content="https://yaman-obiedat-portfolio.yamanobiedat108.chatgpt.site/">
+<meta property="og:image" content="https://yaman-obiedat-portfolio.yamanobiedat108.chatgpt.site/assets/team.webp">
+<meta property="og:image:alt" content="Yaman and the four ORQEN agents">
 <link rel="icon" href="assets/hood.svg">
 <link rel="preload" href="assets/type.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="faces.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <header>
 <a class="brand" href="#home"><img src="assets/hood.svg" alt="">ORQEN</a>
-<nav><a href="#work">Work</a><a href="#crew">Crew</a><a href="#about">About</a></nav>
-<div class="actions"><button id="motion" aria-label="Pause motion" title="Pause motion"></button><a class="outline" href="mailto:yamanobiedat5@gmail.com">Let’s talk <i>→</i></a></div>
+<nav><a class="tourLink" href="#tour/1">Tour</a><a href="#work">Work</a><a href="#crew">Crew</a><a href="#about">About</a></nav>
+<div class="actions"><button id="motion" aria-label="Pause motion" title="Pause motion"></button><a class="outline" href="mailto:yamanobiedat5@gmail.com">Let’s talk</a></div>
 <div id="progress"></div>
 </header>
 <main>
@@ -23,11 +31,17 @@
 <div class="intro">
 <div class="mono">Yaman Obiedat　/　AI engineer</div>
 <h1><span>One engineer.</span><span>Multiple</span><span>agents.</span></h1>
-<div class="actions"><a class="pill" href="#tour/1">Start the tour →</a><a href="#work">View work ↓</a></div>
+<div class="actions"><a class="pill" href="#tour/1">Start the tour</a><a href="#work">View work</a></div>
+<div class="contacts" aria-label="Contact Yaman">
+<a href="mailto:yamanobiedat5@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>yamanobiedat5@gmail.com</a>
+<a href="https://github.com/YAMANOE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>GitHub</a>
 </div>
-<div class="team"><img src="assets/team.webp" alt="ORQEN surrounded by four robot companions" fetchpriority="high" width="1254" height="1254"><div class="mask"><div class="eyes"></div></div></div>
+</div>
+<div class="team" role="group" aria-label="Open Yaman’s LinkedIn or explore an agent’s work"><img src="assets/team.webp" alt="SCOUT holds the hood, BYTE rests above, LENS grips the drawstring and FLUX stands on the open palm." fetchpriority="high" width="1254" height="1254"><a class="identity" href="https://www.linkedin.com/in/yaman-obiedat" target="_blank" rel="noopener noreferrer" aria-label="Yaman Obiedat on LinkedIn (opens in a new tab)">
+<span class="networkMark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5.2" cy="5.3" r="2.1"/><path d="M3.4 9h3.7v11.6H3.4zM9.5 9H13v1.6h.05A3.98 3.98 0 0 1 16.7 8.7c3.8 0 4.5 2.4 4.5 5.6v6.3h-3.7v-5.7c0-1.4 0-3.2-1.98-3.2-2 0-2.3 1.5-2.3 3.1v5.8H9.5z"/></svg></span>
+<span class="networkLabel">Yaman · LinkedIn</span></a><div class="invite mono">Pick a robot</div></div>
 </section>
-<div class="belt mono"><span>Amman, Jordan　<time></time></span><a href="#crew">Meet the crew ↓</a></div>
+<div class="belt mono"><span>Amman, Jordan　<time></time></span><a href="#crew">Meet the crew</a></div>
 <section id="work">
 <div class="line"><div><div class="mono">01 / Portfolio</div><h2>Selected work<span>.</span></h2></div>
 <div class="switch"><button aria-pressed="true" id="gallery">Gallery</button><button aria-pressed="false" id="list">All 12</button></div></div>
@@ -45,21 +59,21 @@
 <h2>Hi, I’m Yaman.</h2>
 <div class="bio"><p>I’m an AI systems engineer in Amman, Jordan. I build tools that help people investigate complaints in Arabic, check evidence in crisis reports and measure traffic from drone footage.</p>
 <div><p>Data Science &amp; AI · Yarmouk University<br>AI Development · 9xAI at HTU</p>
-<a class="pill" href="mailto:yamanobiedat5@gmail.com">Let’s talk <i>→</i></a></div></div>
+<a class="pill" href="mailto:yamanobiedat5@gmail.com">yamanobiedat5@gmail.com</a></div></div>
 </section>
 </main>
-<footer><a href="#home">ORQEN ↑</a><a href="https://github.com/YAMANOE">GitHub <i>→</i></a><a href="https://www.linkedin.com/in/yaman-obiedat">LinkedIn <i>→</i></a></footer>
-<dialog aria-labelledby="title">
-<div class="tourBar" hidden><button id="exit">× Exit tour</button><div id="stops"></div><button id="skip">Skip →</button></div><div class="bar"><button id="back">← Back</button><button id="copy">Copy link</button><button id="next">Next →</button></div>
-<article>
+<footer><a href="#home">ORQEN</a><a href="mailto:yamanobiedat5@gmail.com">Email</a><a href="https://github.com/YAMANOE" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/yaman-obiedat" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+<dialog aria-label="Project">
+<div class="tourBar" hidden><button id="exit">× Exit tour</button><div id="stops"></div><button id="skip">Skip</button><div id="journey"></div></div><div class="bar"><button id="back">Back</button><button id="copy">Copy link</button><button id="next">Next</button></div>
+<article id="case">
 <div id="copyBlock"></div>
 <div id="diorama">
 <div class="model"></div>
-<canvas aria-label="Drag or use left and right keys to rotate the model" tabindex="0"></canvas>
-<div class="controls"><span class="mono">Drag to rotate</span><button class="pause">Pause</button><button class="reset">Reset</button></div>
+<div class="viewport"><canvas aria-label="Tap the robot to explore" tabindex="0"></canvas><span class="beacon" hidden aria-hidden="true"></span><div class="caption" role="status" hidden></div></div>
+<div class="controls"><span class="hint"></span><button class="pause">Pause</button><button class="reset">Reset</button></div>
 </div>
 <div id="body"></div>
-</article><div class="tourFoot" hidden><button id="prev">← Previous</button><span class="mono">Interactive demo</span><button id="advance">Next →</button></div>
-</dialog>
+</article><div id="rig"><div class="mount"></div></div><div id="trail" hidden></div><div class="tourFoot" hidden><button id="prev">Previous</button><span class="mono">Scroll to explore</span><button id="advance">Next</button></div>
+<div id="handoff" aria-hidden="true"></div></dialog>
 <div class="follower" aria-hidden="true"><b></b></div>
 </body></html>
